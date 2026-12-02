@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+
+{% block title %}{{ jrbv_page_title }} | Campus{% endblock %}
+
+{% block content %}
+    <section class="page-intro">
+        <div>
+            <p class="eyebrow">STUDENT RECORD</p>
+            <h1>{{ jrbv_page_title }}</h1>
+            <p class="intro-copy">Enter the student's name, course, and contact details below.</p>
+        </div>
+    </section>
+
+    <section class="edit-card" aria-labelledby="jrbv-student-form-title">
+        <h2 id="jrbv-student-form-title">{{ jrbv_page_title }}</h2>
+        <p class="form-intro">Fields marked as required must be completed.</p>
+        <div class="generated-id" aria-label="Automatic student ID">
+            <span>Student ID</span>
+            <strong>{% if jrbv_student %}{{ jrbv_student.student_id }}{% else %}{{ jrbv_student_id_preview }}{% endif %}</strong>
+            {% if not jrbv_student %}
+                <small>Preview — the ID is assigned when the student is saved.</small>
+            {% endif %}
+        </div>
+        <form method="post" class="student-form">
+            {% csrf_token %}
+            {{ jrbv_form|crispy }}
+            <div class="form-actions">
+                <button class="button button-primary" type="submit">{{ jrbv_submit_label }}</button>
+                <a class="button button-secondary" href="{% url jrbv_list_url %}">Cancel</a>
+            </div>
+        </form>
+    </section>
+{% endblock %}

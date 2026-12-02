@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Delete student | Campus{% endblock %}
+
+{% block content %}
+    <section class="page-intro">
+        <div>
+            <p class="eyebrow">STUDENT RECORD</p>
+            <h1>Delete student</h1>
+            <p class="intro-copy">Review this action before removing the record.</p>
+        </div>
+    </section>
+
+    <section class="delete-card" aria-labelledby="delete-title">
+        <span class="delete-mark" aria-hidden="true">!</span>
+        <h2 id="delete-title">Delete {{ jrbv_student.full_name }}?</h2>
+        <p>
+            This will permanently remove this student record. This action cannot be undone.
+        </p>
+        <dl class="delete-details">
+            <div><dt>Course</dt><dd>{{ jrbv_student.jrbv_course }}</dd></div>
+            <div><dt>Year level</dt><dd>{{ jrbv_student.get_year_level_display|default:"—" }}</dd></div>
+            <div><dt>Email</dt><dd>{{ jrbv_student.display_email }}</dd></div>
+        </dl>
+        <form method="post" class="form-actions">
+            {% csrf_token %}
+            <button class="button button-danger" type="submit">Delete student</button>
+            <a class="button button-secondary" href="{% url 'student_list' %}">Cancel</a>
+        </form>
+    </section>
+{% endblock %}

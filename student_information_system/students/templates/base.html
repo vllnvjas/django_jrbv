@@ -1,0 +1,48 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Campus | People information system{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'students/site.css' %}?v=20261202">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="page-header">
+            <a class="brand" href="{% url 'home' %}" aria-label="Campus home">
+                <span class="brand-mark" aria-hidden="true">C</span>
+                <span>Campus<span class="brand-subtitle">People information system</span></span>
+            </a>
+            <nav class="top-nav" aria-label="Main navigation">
+                <a class="nav-link{% if request.resolver_match.url_name == 'home' or request.resolver_match.url_name == 'home_page' %} active{% endif %}"
+                   href="{% url 'home' %}"{% if request.resolver_match.url_name == 'home' or request.resolver_match.url_name == 'home_page' %} aria-current="page"{% endif %}>Home</a>
+                <a class="nav-link{% if request.resolver_match.url_name == 'about' %} active{% endif %}"
+                   href="{% url 'about' %}"{% if request.resolver_match.url_name == 'about' %} aria-current="page"{% endif %}>About</a>
+                <a class="nav-link{% if request.resolver_match.url_name == 'student_list' or request.resolver_match.url_name == 'student_create' or request.resolver_match.url_name == 'student_update' or request.resolver_match.url_name == 'student_delete' %} active{% endif %}"
+                   href="{% url 'student_list' %}"{% if request.resolver_match.url_name == 'student_list' or request.resolver_match.url_name == 'student_create' or request.resolver_match.url_name == 'student_update' or request.resolver_match.url_name == 'student_delete' %} aria-current="page"{% endif %}>Students</a>
+                <a class="nav-link{% if request.resolver_match.url_name == 'teacher_list' or request.resolver_match.url_name == 'teacher_create' or request.resolver_match.url_name == 'teacher_update' or request.resolver_match.url_name == 'teacher_delete' %} active{% endif %}"
+                   href="{% url 'teacher_list' %}"{% if request.resolver_match.url_name == 'teacher_list' or request.resolver_match.url_name == 'teacher_create' or request.resolver_match.url_name == 'teacher_update' or request.resolver_match.url_name == 'teacher_delete' %} aria-current="page"{% endif %}>Teachers</a>
+            </nav>
+        </header>
+
+        <main id="main-content">
+            {% block content %}{% endblock %}
+        </main>
+        <footer class="page-footer">
+            <div class="footer-brand">
+                <span class="footer-mark" aria-hidden="true">C</span>
+                <div>
+                    <strong>Campus Information System</strong>
+                    <span>Student and teacher records, organized in one place.</span>
+                </div>
+            </div>
+            <nav class="footer-nav" aria-label="Footer navigation">
+                <a href="{% url 'student_list' %}">Students</a>
+                <a href="{% url 'teacher_list' %}">Teachers</a>
+                <a href="{% url 'about' %}">About</a>
+            </nav>
+        </footer>
+    </div>
+</body>
+</html>

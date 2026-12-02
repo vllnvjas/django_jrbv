@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Delete teacher | Campus{% endblock %}
+
+{% block content %}
+    <section class="page-intro">
+        <div>
+            <p class="eyebrow">TEACHER RECORD</p>
+            <h1>Delete teacher</h1>
+            <p class="intro-copy">Review this action before removing the record.</p>
+        </div>
+    </section>
+
+    <section class="delete-card" aria-labelledby="delete-title">
+        <span class="delete-mark" aria-hidden="true">!</span>
+        <h2 id="delete-title">Delete {{ jrbv_teacher.full_name }}?</h2>
+        <p>This will permanently remove this teacher record. This action cannot be undone.</p>
+        <dl class="delete-details">
+            <div><dt>Subject</dt><dd>{{ jrbv_teacher.jrbv_subject }}</dd></div>
+            <div><dt>Email</dt><dd>{{ jrbv_teacher.jrbv_email }}</dd></div>
+        </dl>
+        <form method="post" class="form-actions">
+            {% csrf_token %}
+            <button class="button button-danger" type="submit">Delete teacher</button>
+            <a class="button button-secondary" href="{% url 'teacher_list' %}">Cancel</a>
+        </form>
+    </section>
+{% endblock %}

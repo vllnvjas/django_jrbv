@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Home | Campus{% endblock %}
+
+{% block content %}
+    <section class="home-hero">
+        <div class="hero-copy">
+            <p class="eyebrow">CAMPUS INFORMATION SYSTEM</p>
+            <h1>Campus records, clear and easy to find.</h1>
+            <p class="home-description">
+                Keep student and teacher details together in simple directories, ready whenever you need them.
+            </p>
+            <div class="home-actions">
+                <a class="button button-light" href="{% url 'student_list' %}">View student list</a>
+                <a class="button button-quiet" href="{% url 'teacher_list' %}">View teacher list</a>
+                <a class="button button-quiet" href="{% url 'about' %}">About the system</a>
+            </div>
+        </div>
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <span class="stat-label">Registered students</span>
+                <strong>{{ jrbv_student_count }}</strong>
+                <span>student{{ jrbv_student_count|pluralize }} in the directory</span>
+            </div>
+            <div class="hero-stat">
+                <span class="stat-label">Registered teachers</span>
+                <strong>{{ jrbv_teacher_count }}</strong>
+                <span>teacher{{ jrbv_teacher_count|pluralize }} in the directory</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="home-features" aria-label="System features">
+        <article class="feature-card">
+            <span class="feature-number">01</span>
+            <h2>Student directory</h2>
+            <p>Browse paginated student records and filter by enrolled course.</p>
+        </article>
+        <article class="feature-card">
+            <span class="feature-number">02</span>
+            <h2>Teacher management</h2>
+            <p>Create, review, edit, and remove teacher records in a dedicated directory.</p>
+        </article>
+        <article class="feature-card">
+            <span class="feature-number">03</span>
+            <h2>One shared database</h2>
+            <p>Student and teacher information comes directly from the system database.</p>
+        </article>
+    </section>
+{% endblock %}

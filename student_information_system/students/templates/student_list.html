@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+{% block title %}Student list | Campus{% endblock %}
+
+{% block content %}
+    <section class="page-intro">
+        <div>
+            <p class="eyebrow">DIRECTORY</p>
+            <h1>Student list</h1>
+            <p class="intro-copy">Browse the students currently registered in the system.</p>
+        </div>
+        <div class="count-card" aria-label="{{ jrbv_total_student_count }} students">
+            <span class="count-label">Total students</span>
+            <span class="count-value">{{ jrbv_total_student_count }}</span>
+        </div>
+    </section>
+
+    <section class="list-card jrbv-list-card" aria-labelledby="jrbv-student-table-title">
+        <div class="card-heading">
+            <div>
+                <h2 id="jrbv-student-table-title">
+                    {% if jrbv_selected_course %}Students in {{ jrbv_selected_course }}{% else %}All students{% endif %}
+                </h2>
+                <p>Student records and contact details</p>
+            </div>
+            <div class="card-actions">
+                <span class="record-count">{{ jrbv_student_count }} record{{ jrbv_student_count|pluralize }}</span>
+                <a class="button button-primary add-button" href="{% url 'student_create' %}">Add student</a>
+            </div>
+        </div>
+
+        <form class="filter-form" method="get">
+            <label for="course-filter">Filter by course</label>
+            <select class="form-control" id="course-filter" name="course">
+                <option value="">All courses</option>
+                {% for jrbv_course in jrbv_courses %}
+                    <option value="{{ jrbv_course }}"{% if jrbv_course == jrbv_selected_course %} selected{% endif %}>{{ jrbv_course }}</option>
+                {% endfor %}
+            </select>
+            <button class="button button-secondary" type="submit">Apply filter</button>
+            {% if jrbv_selected_course %}
+                <a class="button button-secondary" href="{% url 'student_list' %}">Clear</a>
+            {% endif %}
+        </form>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col">First name</th>
+                        <th scope="col">Middle name</th>
+                        <th scope="col">Last name</th>
+                        <th scope="col">Age</th>
+                        <th scope="col">Year level</th>
+                        <th scope="col">Course</th>
+                        <th scope="col">Email</th>
+                        <th scope="col">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for jrbv_student in jrbv_students %}
+                        <tr>
+                            <td class="student-id">{{ jrbv_student.student_id }}</td>
+                            <td>
+                                <div class="student-name">
+                                    <span class="avatar" aria-hidden="true">{{ jrbv_student.first_name|first|upper }}</span>
+                                    <span>{{ jrbv_student.first_name|default:"—" }}</span>
+                                </div>
+                            </td>
+                            <td>{{ jrbv_student.middle_name|default:"—" }}</td>
+                            <td>{{ jrbv_student.last_name|default:"—" }}</td>
+                            <td>{{ jrbv_student.jrbv_age }}</td>
+                            <td>{{ jrbv_student.get_year_level_display|default:"—" }}</td>
+                            <td><span class="course-tag">{{ jrbv_student.jrbv_course }}</span></td>
+                            <td><a class="email-link" href="mailto:{{ jrbv_student.display_email }}">{{ jrbv_student.display_email }}</a></td>
+                            <td>
+                                <div class="record-actions">
+                                    <a class="icon-action icon-edit"
+                                       href="{% url 'student_update' jrbv_student.pk %}"
+                                       aria-label="Edit {{ jrbv_student.full_name }}"
+                                       title="Edit student">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                            <path d="M12 20h9"></path>
+                                            <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"></path>
+                                        </svg>
+                                    </a>
+                                    <a class="icon-action icon-delete"
+                                       href="{% url 'student_delete' jrbv_student.pk %}"
+                                       aria-label="Delete {{ jrbv_student.full_name }}"
+                                       title="Delete student">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                            <path d="M3 6h18"></path>
+                                            <path d="M8 6V4h8v2"></path>
+                                            <path d="m19 6-1 14H6L5 6"></path>
+                                            <path d="M10 11v5M14 11v5"></path>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td class="empty-state" colspan="9">
+                                <span class="empty-icon" aria-hidden="true">✦</span>
+                                <strong>{% if jrbv_selected_course %}No students found for this course{% else %}No students yet{% endif %}</strong>
+                                <span>{% if jrbv_selected_course %}Try another course or show all students.{% else %}Student records will appear here when they are added.{% endif %}</span>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <footer class="table-footer">
+            <span>
+                Showing {{ jrbv_page.start_index|default:0 }}–{{ jrbv_page.end_index|default:0 }}
+                of {{ jrbv_student_count }} student{{ jrbv_student_count|pluralize }}
+            </span>
+            {% if jrbv_page.has_other_pages %}
+                <nav class="pagination" aria-label="Student list pages">
+                    {% if jrbv_page.has_previous %}
+                        <a class="page-link" href="?{% if jrbv_selected_course %}course={{ jrbv_selected_course|urlencode }}&amp;{% endif %}page={{ jrbv_page.previous_page_number }}" aria-label="Previous page">Previous</a>
+                    {% else %}
+                        <span class="page-link disabled" aria-disabled="true">Previous</span>
+                    {% endif %}
+                    {% for jrbv_number in jrbv_page.paginator.page_range %}
+                        {% if jrbv_number == jrbv_page.number %}
+                            <span class="page-link current" aria-current="page">{{ jrbv_number }}</span>
+                        {% else %}
+                            <a class="page-link" href="?{% if jrbv_selected_course %}course={{ jrbv_selected_course|urlencode }}&amp;{% endif %}page={{ jrbv_number }}">{{ jrbv_number }}</a>
+                        {% endif %}
+                    {% endfor %}
+                    {% if jrbv_page.has_next %}
+                        <a class="page-link" href="?{% if jrbv_selected_course %}course={{ jrbv_selected_course|urlencode }}&amp;{% endif %}page={{ jrbv_page.next_page_number }}" aria-label="Next page">Next</a>
+                    {% else %}
+                        <span class="page-link disabled" aria-disabled="true">Next</span>
+                    {% endif %}
+                </nav>
+            {% endif %}
+        </footer>
+    </section>
+{% endblock %}
